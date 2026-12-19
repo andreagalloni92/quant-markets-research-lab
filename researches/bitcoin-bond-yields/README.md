@@ -15,7 +15,13 @@ real 10Y yield **−0.09** weekly (−0.20 monthly), breakeven inflation
 explain only ~3.5% of weekly variance: rates are a second-order driver of
 BTC. Gold is roughly 4× more rate-sensitive; pre-2020 there was no
 relationship at all; the ETF-era 2023–24 regime shows near-zero
-correlations on every leg.
+correlations on every leg. Globally, monthly BTC returns vs 10Y yield
+changes are insignificant for the US (−0.03), Bund (−0.08), Gilt (+0.01)
+and JGB (−0.06); Italy's BTP is the nominal exception at **−0.18**
+(n = 142, p = 0.03, ECB monthly data) — but no regime is individually
+significant, it flips to +0.36 in 2025–26, it does not survive
+multiple-comparison correction, and the BTP yield bundles euro rates
+with the Italian sovereign spread.
 
 **Market cap:** $949bn on 19 Dec 2026 (BTC $47,160 × 20.13m BTC supply),
 **−61.8%** from the all-time peak of **$2,487bn on 6 Oct 2025**. The 2022
@@ -39,7 +45,8 @@ BTC dominance ≈53–54% (CoinGecko snapshot, 19 Dec 2026). Full numbers in
 | `data/weekly.csv`, `data/monthly.csv` | Resampled levels with returns and yield changes (derived) |
 | `data/correlations.csv`, `data/stats_summary.csv` | Correlation of returns vs yield changes by asset, yield, regime, frequency |
 | `data/betas.csv` | BTC weekly beta per +10bp by yield and regime |
-| `data/global_monthly.csv` | BTC monthly returns vs global 10Y yield changes |
+| `data/global_monthly.csv` | BTC monthly returns vs global 10Y yield changes (US, Bund, Gilt, JGB, BTP) |
+| `data/btp_ecb_monthly.csv` | Italy BTP 10Y monthly-average yield, ECB series IRS.M.IT.L.L40.CI.0000.EUR.N.Z, Jan 2015–Nov 2026 |
 | `data/rolling_corr.csv` | 52-week (and 26-week) rolling correlations |
 | `charts/chart1_rolling_correlations.png` | Rolling 52-week correlations + levels context |
 | `charts/chart2_regime_correlations.png` | Regime correlations and cross-asset rate sensitivity |
@@ -63,8 +70,9 @@ BTC/ETH/DXY/gold/Nasdaq/VIX/^TNX/^TYX daily from Yahoo Finance;
 DGS2/DGS10/DFEDTARU/DFII10 and OECD monthly 10Y (DE/JP/UK) from FRED.
 DGS30 is proxied by Yahoo ^TYX and breakeven inflation is computed as
 DGS10 − DFII10 (the corresponding FRED downloads were refused at
-collection time; definitions are economically identical). Italy/BTP is
-missing from `merged_daily.csv` for the same reason. Circulating supply is
+collection time; definitions are economically identical). Italy's BTP
+10Y monthly average comes from the ECB (`data/btp_ecb_monthly.csv`),
+since the FRED/OECD Italy series was likewise refused. Circulating supply is
 the blockchain.info `total-bitcoins` series to 9 Dec 2026, extended
 10–19 Dec 2026 by the issuance schedule (450 BTC/day, flagged in
 `data/marketcap.csv`). Full methods and caveats are in `report.md` and

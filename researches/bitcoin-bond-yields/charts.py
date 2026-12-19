@@ -122,13 +122,13 @@ finish(fig,CHARTS/'chart3_scatter_decomposition.png')
 g=pd.read_csv(DATA/'global_monthly.csv')
 fig,axes=plt.subplots(2,1,figsize=(14,10))
 ax=axes[0]
-countries=['UST10','Bund','Gilt','JGB']; x=np.arange(len(countries)); w=0.36
+countries=['UST10','Bund','Gilt','JGB','BTP']; x=np.arange(len(countries)); w=0.36
 for i,(reg,c,lab) in enumerate([('full 2015-26',INK,'full sample'),('2022 tightening',RED,'2022')]):
     vals=[g[(g.country==ct)&(g.regime==reg)]['corr'].iloc[0] for ct in countries]
     bars=ax.bar(x+(i-0.5)*w,vals,w,color=c,label=lab)
     for b,v in zip(bars,vals): ax.text(b.get_x()+b.get_width()/2,v+(0.012 if v>=0 else -0.045),f'{v:+.2f}',ha='center',fontsize=12)
-ax.axhline(0,color=GREY); ax.set_xticks(x); ax.set_xticklabels(['US 10Y','Bund 10Y','Gilt 10Y','JGB 10Y'])
-ax.set_title('BTC monthly returns vs global 10Y yield changes (Italy: FRED unavailable)',loc='left',fontweight='bold')
+ax.axhline(0,color=GREY); ax.set_xticks(x); ax.set_xticklabels(['US 10Y','Bund 10Y','Gilt 10Y','JGB 10Y','BTP 10Y (Italy)'])
+ax.set_title('BTC monthly returns vs global 10Y yield changes',loc='left',fontweight='bold')
 ax.set_ylabel('correlation'); ax.legend(frameon=False); ax.grid(axis='y',alpha=.25); ax.set_ylim(-0.45,0.25)
 ax=axes[1]
 years=list(range(2016,2027)); btc=[]; dy=[]

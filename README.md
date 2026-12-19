@@ -11,7 +11,7 @@ statistics, not trading signals.
 
 | Research | Date | Question | Headline result |
 |---|---|---|---|
-| [Bitcoin, crypto and bond yields](researches/bitcoin-bond-yields/) | 19 Dec 2026 | Does Bitcoin trade like a long-duration asset against bond yields? | No vs nominal yields (weekly corr +0.02, 2015–2026); weakly vs the decomposition — real 10Y −0.09, breakeven inflation +0.17. Market cap $0.95tn on 19 Dec 2026, −61.8% from the $2.49tn Oct-2025 peak. |
+| [Bitcoin, crypto and bond yields](researches/bitcoin-bond-yields/) | 19 Dec 2026 | Does Bitcoin trade like a long-duration asset against bond yields? | No vs nominal yields (weekly corr +0.02, 2015–2026); weakly vs the decomposition — real 10Y −0.09, breakeven inflation +0.17. BTP monthly corr −0.18 is the strongest global reading but regime-unstable. Market cap $0.95tn on 19 Dec 2026, −61.8% from the $2.49tn Oct-2025 peak. |
 
 ## Repository convention
 
@@ -68,6 +68,8 @@ and note the sample period and data sources stated in each report.
   (IRLTLT01DEM156N, IRLTLT01JPM156N, IRLTLT01GBM156N). Breakeven inflation
   is computed as DGS10 − DFII10; the 30Y yield is proxied by Yahoo ^TYX
   where the FRED series was unavailable (see each report's caveats).
+- **ECB** (European Central Bank) — Italy 10Y monthly-average convergence
+  yield (IRS.M.IT.L.L40.CI.0000.EUR.N.Z).
 - **blockchain.info** charts API (`total-bitcoins`) — Bitcoin circulating
   (mined) supply, for market-cap computation.
 - **CoinGecko** — total crypto market cap / dominance snapshot (current

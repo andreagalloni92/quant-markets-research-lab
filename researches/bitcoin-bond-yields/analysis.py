@@ -2,7 +2,9 @@
 
 Starts from the CSV files shipped in ``data/`` (no downloads):
 ``data/merged_daily.csv`` is the primary input; ``data/marketcap.csv``
-(price x circulating supply) is used for the market-cap section.
+(price x circulating supply) is used for the market-cap section and
+``data/btp_ecb_monthly.csv`` (ECB Italy 10Y monthly average) for the
+global-yields section.
 Derived tables (weekly, monthly, correlations, betas, global_monthly,
 rolling_corr) are recomputed and written back to ``data/``.
 
@@ -66,6 +68,15 @@ monthly = add_returns(monthly)
 for c in ["IRLTLT01DEM156N", "IRLTLT01JPM156N", "IRLTLT01GBM156N"]:
     if c in monthly:
         monthly["d_" + c] = monthly[c].diff() * 100
+# Italy BTP 10Y monthly average (ECB), shipped as data/btp_ecb_monthly.csv;
+# period YYYY-MM sits on the YYYY-MM month-end row, as for the OECD series
+btp = pd.read_csv(DATA / "btp_ecb_monthly.csv")
+btp_me = pd.Series(
+    btp["btp_10y"].values,
+    index=pd.PeriodIndex(btp["period"].astype(str), freq="M")
+    .to_timestamp("M").normalize(), name="BTP")
+monthly["BTP"] = btp_me.reindex(monthly.index)
+monthly["d_BTP"] = monthly["BTP"].diff() * 100
 
 rows = []
 for freq, frame in [("daily", daily), ("weekly", weekly), ("monthly", monthly)]:
@@ -101,7 +112,7 @@ pd.DataFrame(beta_rows).to_csv(DATA / "betas.csv", index=False)
 # global monthly
 print("\n=== BTC monthly vs global 10Y changes ===")
 gmap = {"IRLTLT01DEM156N": "Bund", "IRLTLT01JPM156N": "JGB",
-        "IRLTLT01GBM156N": "Gilt", "DGS10": "UST10"}
+        "IRLTLT01GBM156N": "Gilt", "DGS10": "UST10", "BTP": "BTP"}
 grow = []
 for c, label in gmap.items():
     if "d_" + c in monthly:
