@@ -53,6 +53,10 @@ BTC dominance ≈53–54% (CoinGecko snapshot, 19 Dec 2026). Full numbers in
 | `charts/chart3_scatter_decomposition.png` | Weekly scatter vs real yield and breakeven, with betas |
 | `charts/chart4_global_and_years.png` | Global yields and calendar-year counter-evidence |
 | `charts/chart5_market_cap.png` | Market cap level, drawdown from peak, circulating supply |
+| `chart_rolling_correlations.py` | Standalone rolling 52-week correlations chart, IT+EN, from `data/weekly.csv` (offline) |
+| `charts/chart_rolling_correlations_it.png`, `charts/chart_rolling_correlations_en.png` | Rolling 52w corr. BTC weekly log returns vs Δ nominal/real/breakeven 10Y (latest 18 Dec 2026: +0.05 / −0.13 / +0.40) |
+| `chart_context_btc_yields.py` | Standalone levels-context chart, IT+EN, from `data/merged_daily.csv` (offline) |
+| `charts/chart_context_btc_yields_it.png`, `charts/chart_context_btc_yields_en.png` | BTC price (log scale, USD) with nominal/real/breakeven 10Y yield levels |
 | `chart_btc_log_breakeven.py` | Levels-vs-changes explainer chart from `data/weekly.csv` (offline) |
 | `charts/chart_btc_log_breakeven.png` | Log BTC vs breakeven: levels correlation (+0.71, spurious) vs returns-vs-changes (+0.17); Covid-outlier sensitivity +0.13 |
 
@@ -61,6 +65,8 @@ BTC dominance ≈53–54% (CoinGecko snapshot, 19 Dec 2026). Full numbers in
 ```bash
 python3 analysis.py   # statistics + derived tables (writes back into data/)
 python3 charts.py     # charts/*.png
+python3 chart_rolling_correlations.py  # charts/chart_rolling_correlations_{it,en}.png
+python3 chart_context_btc_yields.py    # charts/chart_context_btc_yields_{it,en}.png
 ```
 
 Requires Python 3 with `pandas`, `numpy`, `scipy`, `matplotlib`. No network
