@@ -53,6 +53,8 @@ BTC dominance ≈53–54% (CoinGecko snapshot, 19 Dec 2026). Full numbers in
 | `charts/chart3_scatter_decomposition.png` | Weekly scatter vs real yield and breakeven, with betas |
 | `charts/chart4_global_and_years.png` | Global yields and calendar-year counter-evidence |
 | `charts/chart5_market_cap.png` | Market cap level, drawdown from peak, circulating supply |
+| `chart_btc_log_breakeven.py` | Levels-vs-changes explainer chart from `data/weekly.csv` (offline) |
+| `charts/chart_btc_log_breakeven.png` | Log BTC vs breakeven: levels correlation (+0.71, spurious) vs returns-vs-changes (+0.17); Covid-outlier sensitivity +0.13 |
 
 ## Reproduce
 
